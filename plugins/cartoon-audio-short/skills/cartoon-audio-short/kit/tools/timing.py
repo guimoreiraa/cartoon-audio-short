@@ -10,10 +10,13 @@ Usage:
    matches phrase length (syllables) to segment duration. Words inside a phrase are spread by syllables.
 Always eyeball phrases.json against the audio waveform; hand-fix if a phrase landed in the wrong gap.
 """
-import json, re, subprocess, sys, os
+import json, re, subprocess, sys, os, unicodedata
+
+for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8")
 
 def syll(w):
-    w = re.sub(r"[^a-z]", "", w.lower())
+    w = unicodedata.normalize("NFKD", w.lower()).encode("ascii", "ignore").decode()  # ã -> a, é -> e
+    w = re.sub(r"[^a-z0-9]", "", w)
     if not w: return 1
     if w.isdigit(): return 2
     v = re.findall(r"[aeiouy]+", w); n = len(v)
@@ -41,14 +44,14 @@ def speech_segments(path, db=-35, mind=0.12):
 def whisper_words(path):
     try:
         from faster_whisper import WhisperModel
-        m = WhisperModel("base.en", compute_type="int8")
+        m = WhisperModel("base", compute_type="int8")
         segs, _ = m.transcribe(path, word_timestamps=True)
         return [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
     except Exception:
         pass
     try:
         import whisper
-        r = whisper.load_model("base.en").transcribe(path, word_timestamps=True)
+        r = whisper.load_model("base").transcribe(path, word_timestamps=True)
         return [{"w": w["word"].strip(), "s": round(w["start"], 3), "e": round(w["end"], 3)} for s in r["segments"] for w in s["words"]]
     except Exception:
         return None
@@ -93,7 +96,7 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "."
     os.makedirs(out, exist_ok=True)
-    audio = args[0]; script = open(args[1]).read() if len(args) > 1 and os.path.exists(args[1]) else (args[1] if len(args) > 1 else None)
+    audio = args[0]; script = open(args[1], encoding="utf-8-sig").read() if len(args) > 1 and os.path.exists(args[1]) else (args[1] if len(args) > 1 else None)
     words = whisper_words(audio)
     segs, D = speech_segments(audio)
     if words:

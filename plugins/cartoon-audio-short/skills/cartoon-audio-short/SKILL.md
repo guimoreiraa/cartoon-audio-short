@@ -63,6 +63,8 @@ The code kit ships **inside this skill folder** at `kit/` (engine, tools, worked
 
 Then run `bash <skill>/kit/tools/setup.sh ~/shorts/<slug>`. It copies the engine and tools into the project, installs the vendored three.js, strips the types from `toon.ts` with Node 22 `module.stripTypeScriptTypes`, and links Playwright. No network is needed. If the vendored files are missing, it falls back to npm or a git clone.
 - Requirements: Node 22.6+, Python 3 with numpy + Pillow, ffmpeg, and Playwright with Chromium (`npm i -g playwright && npx playwright install chromium` if missing).
+- **Windows**: run every command in Git Bash. `python3` is often only a Microsoft Store stub there, so use `python` wherever this file says `python3`. `GPU=1 node render.mjs ...` draws on the graphics card and is usually much faster; compare one still with the CPU result before the full render.
+- The kit is in this skill's base directory (shown when the skill loads); search the disk only if that path is missing.
 - If package registries are blocked, git over GitHub usually works. Never disable TLS or route around the proxy.
 - Chromium: use the pre-installed Playwright browser with `--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`. That gives CPU WebGL at about 3-10 s per frame.
 

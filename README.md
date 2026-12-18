@@ -1,42 +1,52 @@
 # cartoon-audio-short
 
-Skill do Claude Code que faz vídeos verticais em cartoon: ideias, roteiro e MP4 final a partir da locução.
+Skill do Claude Code que faz vídeos verticais em cartoon: dá ideias, escreve o roteiro e transforma a sua locução num MP4 pronto, com música e efeitos.
 
-## Instalar em outro PC
+## Instalar
 
-Como o repositório é privado, entre antes na conta do GitHub:
+Cole isto no Claude Code:
 
-```
-gh auth login
-gh auth setup-git
-```
+> Instale a skill deste repositório e deixe tudo funcionando, seguindo o README: https://github.com/guimoreiraa/cartoon-audio-short
 
-Depois, no terminal:
+## Passos da instalação (para o Claude)
+
+No Windows, rode os comandos no Git Bash.
+
+1. Veja o que já existe: git, Node 22.6+, Python 3, ffmpeg. Mostre à pessoa o que falta e instale depois do ok dela.
+   - Windows: `winget install -e --id Git.Git`, `OpenJS.NodeJS.LTS`, `Python.Python.3.13`, `Gyan.FFmpeg`
+   - Mac: `brew install git node python ffmpeg`
+   - Se um programa recém-instalado não for encontrado, peça para a pessoa fechar e abrir o Claude Code e continue daqui.
+2. Instale as bibliotecas do Python: `python -m pip install numpy pillow` (no Mac, `python3`). Se o Python recusar por ser gerenciado pelo sistema, use um ambiente virtual.
+3. Baixe o repositório e copie a skill. Se já existir `~/.claude/skills/cartoon-audio-short`, confira com a pessoa antes de substituir.
+
+   ```bash
+   git clone https://github.com/guimoreiraa/cartoon-audio-short.git ~/cartoon-audio-short
+   mkdir -p ~/.claude/skills
+   cp -r ~/cartoon-audio-short/plugins/cartoon-audio-short/skills/cartoon-audio-short ~/.claude/skills/
+   ```
+
+4. Teste tudo. O comando baixa o navegador de renderização se faltar, gera um vídeo de 1 segundo e tem que terminar em `ALL OK`:
+
+   ```bash
+   bash ~/.claude/skills/cartoon-audio-short/kit/tools/check.sh
+   ```
+
+5. Diga à pessoa para abrir uma sessão nova e digitar `/cartoon-audio-short`.
+
+## Usar
+
+A locução você grava ou gera fora (no ElevenLabs, por exemplo) e envia no chat. O resto a skill faz.
+
+## Alternativa: instalar como plugin
 
 ```
 claude plugin marketplace add guimoreiraa/cartoon-audio-short
 claude plugin install cartoon-audio-short@guimoreiraa-skills
 ```
 
-Abra uma sessão nova e use `/cartoon-audio-short:cartoon-audio-short`.
-
-## Requisitos
-
-- Node 22.6+, Python 3, ffmpeg, git (no Windows, Git Bash)
-- `pip install numpy pillow`
-- `npm i -g playwright` e `npx playwright install chromium`
-
-## Atualizar
-
-```
-claude plugin marketplace update guimoreiraa-skills
-claude plugin update cartoon-audio-short@guimoreiraa-skills
-```
-
-## Pendência conhecida
-
-O `SKILL.md` cita `mix.py`, que não veio no kit original. O `audio.py` de exemplo faz a mixagem sozinho e gera `mix_raw.wav`.
+Nesse caso o comando é `/cartoon-audio-short:cartoon-audio-short`. Use só uma das duas formas.
 
 ## Créditos
 
-`kit/vendor/toon.ts` vem de [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) (MIT).
+- `kit/vendor/toon.ts`: [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) (MIT)
+- `kit/vendor/three.module.js`: [three.js](https://github.com/mrdoob/three.js) r160 (MIT)
