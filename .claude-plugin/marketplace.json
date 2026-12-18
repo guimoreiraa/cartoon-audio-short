@@ -1,0 +1,11 @@
+{
+  "name": "guimoreiraa-skills",
+  "owner": { "name": "guimoreiraa" },
+  "plugins": [
+    {
+      "name": "cartoon-audio-short",
+      "source": "./plugins/cartoon-audio-short",
+      "description": "Vídeos verticais em cartoon: ideias, roteiro e MP4 final a partir da locução."
+    }
+  ]
+}
